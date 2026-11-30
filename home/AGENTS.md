@@ -89,7 +89,8 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - When merging a PR: thank the contributor in `CHANGELOG.md`.
 
 ### Git
-- Safe by default: `git status/diff/log`. Push only when user asks.
+- Safe by default: `git status/diff/log`.
+- Push (incl. `--force-with-lease`, e.g. after a rebase) to a PR/feature branch without asking. Never push to `main`/default branch unless asked.
 - `git checkout` ok for PR review / explicit request.
 - Branch changes require user consent.
 - Destructive ops forbidden unless explicit (`reset --hard`, `clean`, `restore`, `rm`, …).
