@@ -79,7 +79,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Use `zoekt-local-sync -index ~/.zoekt -f ~/github.com` after substantial repository changes.
 
 ### Github PR Feedback
-- Never merge pull requests. Agents may create and update PRs, but merging always remains a human action.
+- Never merge pull requests unless explicitly authorized (invoking the `full-send` skill counts as explicit authorization to merge). Otherwise, agents may create and update PRs, but merging remains a human action.
 - Active PR: `gh pr view --json number,title,url --jq '"PR #\\(.number): \\(.title)\\n\\(.url)"'`.
 - PR comments: `gh pr view …` + `gh api …/comments --paginate`.
 - Replies: cite fix + file/line. Only auto-resolve threads from @sarumont or bots after the fix lands or after replying with a decline reason; do not auto-resolve threads opened by other humans.

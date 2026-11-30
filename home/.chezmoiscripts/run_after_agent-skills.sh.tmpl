@@ -1,0 +1,35 @@
+{{- if or .desktop .dev -}}
+#!/bin/sh
+# Symlink upstream agent skills from ~/.local/share/agent-skills/ into each
+# harness's user skills directory (Codex/Copilot/Gemini/Pi via ~/.agents/skills,
+# Claude Code via ~/.claude/skills).
+set -eu
+
+src="$HOME/.local/share/agent-skills/tstack/skills"
+[ -d "$src" ] || exit 0
+
+for target in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
+  mkdir -p "$target"
+
+  # Remove stale symlinks if upstream drops a skill.
+  for link in "$target"/*; do
+    [ -L "$link" ] || continue
+    dest=$(readlink "$link")
+    case "$dest" in
+      "$src"/*)
+        [ -e "$dest" ] || rm -f "$link"
+        ;;
+    esac
+  done
+
+  # Link every skill directory (skip non-symlink local overrides).
+  for skill in "$src"/*; do
+    [ -f "$skill/SKILL.md" ] || continue
+    name=$(basename "$skill")
+    dest="$target/$name"
+    if [ -L "$dest" ] || [ ! -e "$dest" ]; then
+      ln -sfn "$skill" "$dest"
+    fi
+  done
+done
+{{- end }}

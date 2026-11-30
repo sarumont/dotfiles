@@ -233,8 +233,9 @@ changes. On plain Arch it runs `yay -Syu --needed`, so a stale machine is fully
 upgraded rather than partially (which fails with file conflicts when packages
 are split); on Omarchy it runs `yay -S --needed` and leaves full upgrades to
 `omarchy update`. Language runtimes and agent CLIs come from mise
-(`~/.config/mise/config.toml`, a template: `gh` and `node` everywhere; claude,
-codex, go, pi, rust and uv on dev machines only). On Omarchy, gh, claude,
+(`~/.config/mise/config.toml`, a template: `gh` and `node` everywhere;
+antigravity-cli, claude, codex, copilot, gemini, go, pi, rust and uv on dev
+machines only). On Omarchy, gh, claude,
 codex, pi and `upgrade.auto_prune` come from Omarchy's `/etc/mise/conf.d/`
 instead (auto-updating), so the template leaves them out there. Add tools by editing
 `home/dot_config/mise/config.toml.tmpl`, not with `mise use -g` (that edits the
@@ -471,11 +472,17 @@ installed on first use). Set `OBSIDIAN_VAULT_DIR` (e.g. in
 [obsidian.nvim](https://github.com/obsidian-nvim/obsidian.nvim) at a vault; it
 defaults to `~/notes`.
 
-## AI agents (Claude Code, Codex, pi)
+## AI agents (Claude Code, Codex, Copilot, Gemini / Antigravity, pi)
 
-- `~/AGENTS.md` is shared; `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`
-  import it. `CLAUDE.md` is templated so tool installs say `brew` on macOS and
-  `yay` on Arch.
+- `~/AGENTS.md` is shared: `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`
+  import it, and `~/.copilot/copilot-instructions.md` and `~/.gemini/GEMINI.md`
+  symlink to it. `CLAUDE.md` is templated so tool installs say `brew` on macOS
+  and `yay` on Arch.
+- Upstream skills: `t3dotgg/tstack` is pulled via `.chezmoiexternal.toml.tmpl`
+  into `~/.local/share/agent-skills/tstack` (read-only; customized via
+  `~/AGENTS.md`) and symlinked into `~/.agents/skills/` (Codex, Copilot,
+  Gemini/Antigravity) and `~/.claude/skills/` by `run_after_agent-skills.sh`,
+  and included in pi's `.skills` list.
 - pi: `~/.pi/agent/settings.json` is merged, not replaced
   (`modify_settings.json.tmpl`), so pi's own keys and Omarchy's `theme`
   survive. Skills from the work repo are ifrit-only. pi itself comes from mise;

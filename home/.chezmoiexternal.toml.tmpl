@@ -14,3 +14,12 @@
     type = "git-repo"
     url = "https://github.com/tmux-plugins/tpm.git"
     refreshPeriod = "168h"
+{{- if or .desktop .dev }}
+
+# Upstream agent skills (read-only; customize via ~/AGENTS.md).
+# Symlinked into ~/.agents/skills and ~/.claude/skills by run_after_agent-skills.sh.
+[".local/share/agent-skills/tstack"]
+    type = "git-repo"
+    url = "https://github.com/t3dotgg/tstack.git"
+    refreshPeriod = "168h"
+{{- end }}
