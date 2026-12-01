@@ -117,7 +117,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
   - Never duplicate attribution. If the client or platform automatically adds an agent footer, keep that as the single signature instead of adding a manual one. If the authenticated user cannot be verified, omit the manual signature.
 
 ### tstack Skills
-- `council`: members are latest Claude Opus, latest GPT Sol, and Gemini 4 Neon (via `copilot`).
+- `council`: members are latest Claude Opus, latest GPT Sol, and Gemini 4 Neon (via `copilot`). If a named member or provider is unavailable on the current machine, proceed with the available members (do not substitute) and note which ones were unavailable in the report.
 - `sol-loop`: latest GPT Sol (default round budget).
 - `babysit-pr`: use `--until green` with `pr-wait` (repos here don't use Greptile or Macroscope).
 - Pi fallback: route `council` and `sol-loop` delegates through `pi-herdr-subagents` when T3 Code's `delegate_task` is unavailable.
