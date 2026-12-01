@@ -1,0 +1,11 @@
+{{- $servers := dict -}}
+{{- range $name, $srv := .mcp.servers -}}
+{{-   if or (not (hasKey $srv "hosts")) (has $.chezmoi.hostname $srv.hosts) -}}
+{{-     $entry := dict "url" $srv.url -}}
+{{-     if hasKey $srv "pi_oauth" -}}
+{{-       $_ := set $entry "oauth" $srv.pi_oauth -}}
+{{-     end -}}
+{{-     $_ := set $servers $name $entry -}}
+{{-   end -}}
+{{- end -}}
+{{ dict "mcpServers" $servers | toPrettyJson }}

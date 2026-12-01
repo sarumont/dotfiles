@@ -1,0 +1,19 @@
+# MCP servers synced across agent harnesses by:
+#   - home/.chezmoiscripts/run_onchange_after_mcp-servers.sh.tmpl (Claude, Codex, Copilot, Gemini, Antigravity)
+#   - home/dot_pi/agent/mcp.json.tmpl (pi-mcp-adapter)
+# Omit `hosts` to enable a server on every dev machine (.desktop or .dev).
+mcp:
+  servers:
+    honeycomb:
+      url: https://mcp.honeycomb.io/mcp
+      hosts: [ifrit]
+    slack:
+      url: https://mcp.slack.com/mcp
+      hosts: [ifrit]
+      pi_oauth:
+        clientId: "1601185624273.8899143856786"
+        callbackPort: 3118
+        callbackUrl: http://localhost:3118/callback
+    incident-io:
+      url: https://mcp.incident.io/mcp
+      hosts: [ifrit]

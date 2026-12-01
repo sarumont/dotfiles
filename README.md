@@ -483,6 +483,10 @@ defaults to `~/notes`.
   `~/AGENTS.md`) and symlinked into `~/.agents/skills/` (Codex, Copilot,
   Gemini/Antigravity) and `~/.claude/skills/` by `run_after_agent-skills.sh`,
   and included in pi's `.skills` list.
+- MCP servers: defined once in `home/.chezmoidata/mcp.yaml` (with optional
+  per-host gating), rendered into `~/.pi/agent/mcp.json` for pi and synced into
+  Claude Code, Codex, Copilot, Gemini, and Antigravity via
+  `run_onchange_after_mcp-servers.sh`.
 - pi: `~/.pi/agent/settings.json` is merged, not replaced
   (`modify_settings.json.tmpl`), so pi's own keys and Omarchy's `theme`
   survive. Skills from the work repo are ifrit-only. pi itself comes from mise;

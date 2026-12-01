@@ -1,0 +1,43 @@
+{{- if or .desktop .dev -}}
+#!/bin/sh
+# Sync MCP servers listed in .chezmoidata/mcp.yaml into installed agent harnesses
+# (re-runs whenever the resolved server list for this host changes).
+set -eu
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+
+have() { command -v "$1" >/dev/null 2>&1; }
+
+sync_http_mcp() {
+  name=$1
+  url=$2
+
+  if have claude; then
+    claude mcp get "$name" >/dev/null 2>&1 || \
+      claude mcp add -s user -t http "$name" "$url" >/dev/null
+  fi
+
+  if have codex; then
+    codex mcp get "$name" >/dev/null 2>&1 || \
+      codex mcp add "$name" --url "$url" >/dev/null
+  fi
+
+  if have copilot; then
+    copilot mcp get "$name" >/dev/null 2>&1 || \
+      copilot mcp add --transport http "$name" "$url" >/dev/null
+  fi
+
+  if have gemini; then
+    gemini mcp add -s user -t http "$name" "$url" >/dev/null
+  fi
+
+  if have agy; then
+    agy mcp add -t http "$name" "$url" >/dev/null
+  fi
+}
+
+{{- range $name, $srv := .mcp.servers }}
+{{-   if or (not (hasKey $srv "hosts")) (has $.chezmoi.hostname $srv.hosts) }}
+sync_http_mcp {{ $name | quote }} {{ $srv.url | quote }}
+{{-   end }}
+{{- end }}
+{{- end }}
