@@ -8,7 +8,7 @@ for src in \
   "$HOME/.local/share/agent-skills/tstack/skills" \
 {{- if eq .chezmoi.hostname "ifrit" }}
   "$HOME/github.com/moovfinancial/agent-skills" \
-  "$HOME/.local/share/agent-skills/ifrit" \
+  "$HOME/My Drive/ifrit-skills" \
 {{- end }}
 ; do
   [ -d "$src" ] || continue
@@ -35,10 +35,14 @@ for src in \
       if [ -L "$dest" ]; then
         cur=$(readlink "$dest")
         [ "$cur" = "$skill" ] && continue
-        case "$cur" in
-          "$src"/*) ln -sfn "$skill" "$dest" ;;
-          *) printf 'Skipping existing skill link: %s -> %s\n' "$dest" "$cur" >&2 ;;
-        esac
+        if [ ! -e "$dest" ]; then
+          ln -sfn "$skill" "$dest"
+        else
+          case "$cur" in
+            "$src"/*) ln -sfn "$skill" "$dest" ;;
+            *) printf 'Skipping existing skill link: %s -> %s\n' "$dest" "$cur" >&2 ;;
+          esac
+        fi
       elif [ ! -e "$dest" ]; then
         ln -s "$skill" "$dest"
       fi
