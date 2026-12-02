@@ -8,6 +8,7 @@ for src in \
   "$HOME/.local/share/agent-skills/tstack/skills" \
 {{- if eq .chezmoi.hostname "ifrit" }}
   "$HOME/github.com/moovfinancial/agent-skills" \
+  "$HOME/.local/share/agent-skills/ifrit" \
 {{- end }}
 ; do
   [ -d "$src" ] || continue
