@@ -483,6 +483,13 @@ defaults to `~/notes`.
   `~/AGENTS.md`) and symlinked into `~/.agents/skills/` (Codex, Copilot,
   Gemini/Antigravity) and `~/.claude/skills/` by `run_after_agent-skills.sh`,
   and included in pi's `.skills` list.
+- Ledger team preferences: `moovfinancial/team-ledger-agent-preferences` is pulled
+  into `~/.local/share/agent-skills/team-ledger` through the same chezmoi external
+  mechanism. Its skills use the same links and pi settings as tstack.
+  `~/AGENTS.md` tells agents to read its `PREFERENCES.md` before working in
+  Ledger-owned repos. Team conventions override personal defaults; explicit task
+  and repository-specific instructions take precedence. Git access to the private
+  repo is required on each desktop or dev machine.
 - MCP servers: defined once in `home/.chezmoidata/mcp.yaml` (with optional
   per-host gating), rendered into `~/.pi/agent/mcp.json` for pi and synced into
   Claude Code, Codex, Copilot, Gemini, and Antigravity via

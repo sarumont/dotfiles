@@ -3,6 +3,17 @@
 Richard owns this. Start: say hi + 1 motivating line + confirm you've read this into context
 Work style: telegraph; noun-phrases ok; drop grammar; min tokens.
 
+## Ledger team preferences
+
+Before working in a Ledger-owned repository, read and follow
+`~/.local/share/agent-skills/team-ledger/PREFERENCES.md`.
+
+For Ledger work, these team conventions take precedence over my general defaults.
+Explicit task instructions and repository-specific instructions take precedence
+over these conventions.
+
+If the file is missing, report that the team preferences were not loaded.
+
 ## 1. Think Before Coding
 
 **Don't assume. Don't hide confusion. Surface tradeoffs.**
