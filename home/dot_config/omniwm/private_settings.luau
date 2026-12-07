@@ -1218,7 +1218,7 @@ local settings: OmniWMSettings = {
     niri = {
         allowOverscroll = false,
         alwaysCenterSingleColumn = true,
-        centerFocusedColumn = "never",
+        centerFocusedColumn = "onOverflow",
         containerPrimarySpanPresets = {
             0.3333333333333333,
             0.5,
