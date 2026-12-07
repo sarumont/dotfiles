@@ -129,6 +129,17 @@ if have go; then
   if [ -d "$REPO_ROOT" ]; then
     zoekt-local-sync -index "$ZOEKT_INDEX_DIR" -f "$REPO_ROOT"
   fi
+
+  step "Go module cache (prune non-latest versions)"
+  # Only extracted module dirs; the zips in cache/download stay, so Go
+  # re-extracts an older version offline if a project still needs it.
+  modcache=$(go env GOMODCACHE)
+  (cd "$modcache" && find . -path ./cache -prune -o -type d -name '*@v*' -print -prune) |
+    awk -F@ '{print $1 "\t" $2}' | sort -t$'\t' -k1,1 -k2,2V |
+    awk -F'\t' '$1 == prev {print old} {prev = $1; old = $1 "@" $2}' |
+    while IFS= read -r dir; do
+      chmod -R u+w "$modcache/$dir" && rm -rf "${modcache:?}/$dir"
+    done
 fi
 
 old_ifs=$IFS

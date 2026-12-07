@@ -188,7 +188,8 @@ SSH: `~/.ssh/config` (public) includes `~/.ssh/config.d/*` first and ends with
    [Drift](#drift)). Re-run with `sysup --tools` once resolved.
 3. **Dotfiles**: `chezmoi update` (pull + apply).
 4. **Tools**: herdr (`update --handoff` + plugins), tmux plugins, Neovim
-   `Lazy! sync`, pi models/extensions, Zoekt binaries + index, skills repos.
+   `Lazy! sync`, pi models/extensions, Zoekt binaries + index, Go module
+   cache prune (extracted non-latest versions; zips kept), skills repos.
 5. **Validate**: `herdr config check`, `hyprctl configerrors`.
 
 `sysup --tools` skips step 1. Mason-installed tools (gopls etc.) update from
