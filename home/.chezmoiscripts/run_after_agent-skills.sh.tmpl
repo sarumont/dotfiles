@@ -6,6 +6,7 @@ set -eu
 
 for src in \
   "$HOME/.local/share/agent-skills/tstack/skills" \
+  "$HOME/.local/share/agent-skills/personal" \
 {{- if eq .chezmoi.hostname "ifrit" }}
   "$HOME/github.com/moovfinancial/agent-skills" \
   "$HOME/My Drive/ifrit-skills" \

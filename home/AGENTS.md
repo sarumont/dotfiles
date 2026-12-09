@@ -42,6 +42,11 @@ When your changes create orphans:
 
 The test: Every changed line should trace directly to the user's request.
 
+When changing system/user configuration (dotfiles, shell, git, tool/CLI/MCP config, agent instructions or skills):
+- Make the change in the source of truth, not the live file: `dotfiles` (`~/github.com/sarumont/dotfiles`, chezmoi source in `home/`) when it belongs there; otherwise its local equivalent (Moov-specific skills → `~/My Drive/ifrit-skills`; repo-scoped config → that repo). Personal skills go in dotfiles `home/dot_local/share/agent-skills/personal/<skill>/`.
+- Never leave a hand-edited or newly created file in `$HOME` (e.g. `~/.claude/skills/<x>`) that no source tracks.
+- If unsure where it belongs, ask.
+
 ## 4. Goal-Driven Execution
 
 **Define success criteria. Loop until verified.**
