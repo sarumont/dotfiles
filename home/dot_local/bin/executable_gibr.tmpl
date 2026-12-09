@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run gibr via uvx (uv comes from mise); tracker config is ~/.gibrconfig.
+{{- if eq .chezmoi.hostname "ifrit" }}
+# Linear: token from $LINEAR_API_KEY (ifrit.secrets.zshenv).
+exec uvx gibr "$@"
+{{- else }}
+# GitHub Issues: the tracker repo is the current checkout's GitHub repo.
+set -eu
+[ -n "${GIBR_GITHUB_REPO:-}" ] || GIBR_GITHUB_REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+[ -n "${GITHUB_TOKEN:-}" ] || GITHUB_TOKEN=$(gh auth token)
+export GIBR_GITHUB_REPO GITHUB_TOKEN
+exec uvx --from 'gibr[github]' gibr "$@"
+{{- end }}

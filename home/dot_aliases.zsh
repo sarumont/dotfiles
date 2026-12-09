@@ -57,7 +57,6 @@ alias gup='git up' # defer this to ~/gitconfig
 alias st='git status'
 
 # AI tooling
-alias gibr='uvx gibr'  # no Python env to manage
 alias claude='claude --enable-auto-mode'
 
 # machine-specific: <host>.aliases.zsh is managed, aliases.zsh is local-only

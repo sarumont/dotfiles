@@ -21,9 +21,9 @@ host_dirs="$HOME/.local/sh/dirs-$host_name.env"
 : "${WORK_GALLERY_DIR:=$HOME/work}"
 : "${WORKTREES_DIR:=$HOME/worktrees}"
 
-# gibr always runs via uvx (no Python env to install or manage)
+# gibr runs via the ~/.local/bin/gibr wrapper (uvx + per-host tracker env)
 if command -v uvx &>/dev/null; then
-  GIBR="uvx gibr"
+  GIBR="$HOME/.local/bin/gibr"
 else
   echo "Error: uvx not found (uv comes from mise: ~/.config/mise/config.toml)" >&2
   exit 1

@@ -1,0 +1,20 @@
+# gibr (branch-from-issue) config, found by searching up from the cwd.
+# Tokens and the GitHub repo come from the environment; see ~/.local/bin/gibr.
+[DEFAULT]
+branch_name_format = {issue}-{title}
+
+{{ if eq .chezmoi.hostname "ifrit" -}}
+[issue-tracker]
+name = linear
+
+[linear]
+token = ${LINEAR_API_KEY}
+team = LEDG
+{{- else -}}
+[issue-tracker]
+name = github
+
+[github]
+repo = ${GIBR_GITHUB_REPO}
+token = ${GITHUB_TOKEN}
+{{- end }}
