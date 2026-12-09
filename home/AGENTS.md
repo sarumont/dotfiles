@@ -1,6 +1,6 @@
 # AGENTS.MD
 
-Richard owns this. Start: say hi + 1 motivating line + confirm you've read this into context
+Richard owns this. First reply of a session only: say hi + 1 motivating line + confirm you've read this into context. Never repeat it in later messages, progress updates, or after context compaction/resume.
 Work style: telegraph; noun-phrases ok; drop grammar; min tokens.
 
 ## 1. Think Before Coding
@@ -12,6 +12,7 @@ Before implementing:
 - If multiple interpretations exist, present them - don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
 - If something is unclear, stop. Name what's confusing. Ask.
+- Verify factual claims (code behavior, infra/cluster/workload state, data, tool availability) with a command or file read before stating them; say "unverified" otherwise. Mandatory before posting to Slack — the Slack MCP can't edit or delete messages. When checking k8s workloads, look at Deployments, StatefulSets, and DaemonSets.
 
 ## 2. Simplicity First
 
@@ -66,6 +67,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Prefer extending the closest existing flow test to assert its side effects, such as emitted events or webhooks, instead of duplicating setup in a separate test.
 - Keep tests direct. Reuse established fixtures; use table-driven cases when the scenarios share setup and assertions. Add helpers or harness layers only when they reduce repetition without hiding setup or behavior.
 - For opt-in integration prototypes against seeded environments, use a separate entrypoint rather than changing the default test suite unless asked.
+- Moov repos (`moovfinancial/*`): bring up the local test env (databases, Kafka, etc.) with `make setup` and stop it with `make teardown`. `make setup` is idempotent — re-run it whenever tests fail on a missing/unreachable dependency instead of starting containers by hand.
 
 ---
 
@@ -77,6 +79,12 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - For broad cross-repository discovery, use `zoekt` first when the local index is available.
 - Verify results against the current working tree with `rg` and file reads; Zoekt indexes may be stale.
 - Use `zoekt-local-sync -index ~/.zoekt -f ~/github.com` after substantial repository changes.
+
+### Shell Output & Editing
+- `rg --color=never` whenever output is piped, captured, or written to a file (color codes otherwise leak into files and PR bodies).
+- `git diff --no-ext-diff` (and `git show --no-ext-diff`) when reading or generating patches; `diff.external` is difftastic.
+- Tags: always annotated with a message (`git tag -a <tag> -m <msg>`; lightweight tags fail under `tag.gpgsign`); push the tag right after creating it (`fetch.prunetags` deletes unpushed local tags on the next fetch).
+- Multi-line edits: use the harness's file-edit tool (e.g. Edit), never `sd`, `sed`, `perl`, or ad-hoc scripts. `sd` only for single-line replacements.
 
 ### Github PR Feedback
 - Never merge pull requests unless explicitly authorized (invoking the `full-send` skill counts as explicit authorization to merge). Otherwise, agents may create and update PRs, but merging remains a human action.
@@ -118,6 +126,9 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ### tstack Skills
 - `council`: up to 3 members, picked in priority order from those available on the current machine: (1) latest Claude Opus, (2) latest OpenAI GPT Sol, (3) Gemini 4 Neon (via `agy`), (4) GitHub Copilot default model (`copilot`, no model override). Use as many as are available, capped at 3; skip unavailable ones and fill from the next in the list. Note in the report which members ran and which were skipped as unavailable.
+  - Max 3 rounds. If not converged by round 3, stop and report the remaining disagreements for the user to decide.
+  - Verify every finding against the code before acting on it or relaying it; mark findings you couldn't verify.
+  - Findings outside the change's scope become follow-up ticket drafts, not edits to this change.
 - `sol-loop`: latest GPT Sol (default round budget).
 - `babysit-pr`: use `--until green` with `pr-wait` (repos here don't use Greptile or Macroscope).
 - Pi fallback: route `council` and `sol-loop` delegates through `pi-herdr-subagents` when T3 Code's `delegate_task` is unavailable.
