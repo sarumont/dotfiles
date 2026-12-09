@@ -1,0 +1,44 @@
+#!/bin/sh
+# Copy Claude Code's Slack MCP OAuth grant into agy's (Antigravity CLI) token
+# cache. Slack's MCP offers no dynamic client registration, so agy can't run
+# its own OAuth flow; it reuses the grant from Claude's pre-registered Slack app.
+# Re-run when agy's Slack MCP stops authenticating (e.g. after re-authorizing
+# Slack in Claude: `claude mcp` / `/mcp`).
+set -eu
+
+url=https://mcp.slack.com/mcp
+token_url=https://slack.com/api/oauth.v2.user.access
+cache="$HOME/.gemini/antigravity-cli/mcp_oauth_tokens.json"
+
+creds=$(security find-generic-password -s "Claude Code-credentials" -w) || {
+  echo "agy-slack-sync: no Claude Code credentials in the keychain" >&2
+  exit 1
+}
+
+mkdir -p "$(dirname "$cache")"
+[ -s "$cache" ] || echo '{}' >"$cache"
+
+umask 077
+tmp=$(mktemp "$cache.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+
+# Secrets stay on stdin/files (never argv).
+printf '%s' "$creds" | jq --slurpfile cache "$cache" \
+  --arg url "$url" --arg token_url "$token_url" '
+  [.mcpOAuth // {} | to_entries[] | .value | select(.serverUrl == $url)] | first
+  | if . == null or (.accessToken // "") == "" then
+      error("no Slack MCP grant in Claude credentials; authenticate Slack in Claude first")
+    else . end
+  | . as $c
+  | $cache[0] + {($url): {
+      auth_style: 1,
+      client_id: $c.clientId,
+      token_url: $token_url,
+      token: ({access_token: $c.accessToken, token_type: "Bearer"}
+        + (if $c.refreshToken then {refresh_token: $c.refreshToken} else {} end)
+        + (if $c.expiresAt then {expiry: (($c.expiresAt / 1000 | floor) | todate)} else {} end))
+    }}' >"$tmp"
+
+mv "$tmp" "$cache"
+trap - EXIT
+echo "agy-slack-sync: copied Claude's Slack grant into $cache"

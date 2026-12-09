@@ -32,8 +32,19 @@ sync_http_mcp() {
 
   if have agy; then
     agy mcp add -t http "$name" "$url" >/dev/null
+    # Slack has no dynamic client registration: reuse Claude's Slack grant.
+    if [ "$name" = slack ] && [ -x "$HOME/.local/bin/agy-slack-sync" ]; then
+      "$HOME/.local/bin/agy-slack-sync" >/dev/null || \
+        echo "agy-slack-sync failed: authenticate Slack in Claude, then re-run it" >&2
+    fi
   fi
 }
+
+# Copilot loads every MCP tool schema up front (incident-io alone is ~170
+# tools), filling most of the context window; defer them behind tool search.
+if have copilot; then
+  copilot config toolSearch true >/dev/null
+fi
 
 {{- range $name, $srv := .mcp.servers }}
 {{-   if or (not (hasKey $srv "hosts")) (has $.chezmoi.hostname $srv.hosts) }}
