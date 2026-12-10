@@ -89,6 +89,11 @@ For each:
    unpushed commits (`git -C <wt> log @{u}.. --oneline` empty, or tip equals
    the merged `headRefOid`). If not, keep it and report why.
 2. `git -C <main-checkout> worktree remove <wt>` (no `--force`).
+   Worktrees with submodules are removed too. Git refuses them ("working
+   trees containing submodules cannot be moved or removed"); then check
+   `git -C <wt> submodule foreach --quiet --recursive 'git status --porcelain'`
+   prints nothing and retry with `--force`. Submodules alone are never a
+   reason to keep a worktree.
 3. Then delete its local branch per step 5.
 
 Never remove the main checkout. Do the **current session's own worktree
