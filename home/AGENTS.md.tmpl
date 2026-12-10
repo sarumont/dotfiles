@@ -43,7 +43,7 @@ When your changes create orphans:
 The test: Every changed line should trace directly to the user's request.
 
 When changing system/user configuration (dotfiles, shell, git, tool/CLI/MCP config, agent instructions or skills):
-- Make the change in the source of truth, not the live file: `dotfiles` (`~/github.com/sarumont/dotfiles`, chezmoi source in `home/`) when it belongs there; otherwise its local equivalent (Moov-specific skills → `~/My Drive/ifrit-skills`; repo-scoped config → that repo). Personal skills go in dotfiles `home/dot_local/share/agent-skills/personal/<skill>/`.
+- Make the change in the source of truth, not the live file: `dotfiles` (`~/github.com/sarumont/dotfiles`, chezmoi source in `home/`) when it belongs there; otherwise its local equivalent (Moov-specific skills → `~/My Drive/ifrit-skills`; Moov-specific agent rules → `~/My Drive/ifrit-skills/AGENTS.md`, appended to `~/AGENTS.md` on ifrit; repo-scoped config → that repo). Personal skills go in dotfiles `home/dot_local/share/agent-skills/personal/<skill>/`.
 - Never leave a hand-edited or newly created file in `$HOME` (e.g. `~/.claude/skills/<x>`) that no source tracks.
 - If unsure where it belongs, ask.
 
@@ -93,6 +93,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ### Github PR Feedback
 - Never merge pull requests unless explicitly authorized (invoking the `full-send` skill counts as explicit authorization to merge). Otherwise, agents may create and update PRs, but merging remains a human action.
+- Never close a PR or cancel/close a ticket (Linear, GitHub issue) without explicit permission. Ask first, even when it looks superseded or done.
 - Active PR: `gh pr view --json number,title,url --jq '"PR #\\(.number): \\(.title)\\n\\(.url)"'`.
 - PR comments: `gh pr view …` + `gh api …/comments --paginate`.
 - Replies: cite fix + file/line. Only auto-resolve threads from @sarumont or bots after the fix lands or after replying with a decline reason; do not auto-resolve threads opened by other humans.
@@ -188,3 +189,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 - use `new()` to create pointers from values (new syntax in 1.26) instead of
   custom helper functions
+{{ $local := joinPath .chezmoi.homeDir "My Drive/ifrit-skills/AGENTS.md" -}}
+{{ if and (eq .chezmoi.hostname "ifrit") (stat $local) }}
+{{ include $local | trim }}
+{{ end -}}
