@@ -76,8 +76,11 @@ history.
 - **Changes outside `$HOME`** (systemd, `/etc`, groups) must be recorded in the
   README table "Machine changes outside `$HOME`", automated in a script where
   possible.
-- Workflow per change: edit source → `chezmoi diff` → `chezmoi apply <path>` →
-  verify → commit (commits are SSH-signed) → push.
+- Workflow per change: branch/worktree → edit source → `chezmoi diff` →
+  verify (render with `chezmoi execute-template`; chezmoi applies from the main
+  checkout, so worktree edits aren't live) → commit (commits are SSH-signed) →
+  push → open a PR. Richard merges via `full-send`; then
+  `git -C ~/github.com/sarumont/dotfiles pull` and `chezmoi apply`.
 
 ## Common commands
 
