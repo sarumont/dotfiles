@@ -23,3 +23,22 @@ history: `git log --all -- MIGRATION.md`.
       `--handoff`, restart after `omarchy update`). Switch to the official
       installer only if that becomes a pain.
 - [ ] **`sysup` name:** looking for something snarkier.
+
+## Herdr app (`herdr-app`)
+
+Trying the desktop app next to the herdr TUI. Only `settings.json` is ported
+(theme, pane scrollbars); the app has no prefix key, and its cmd defaults
+already cover the TUI's prefix bindings. Still to port if the app sticks:
+
+- [ ] **Install:** the app's installer
+      (`curl -fsSL https://releases.herdr.dev/app/install.sh | sh`) isn't in a
+      `run_once_` script yet.
+- [ ] **Popup scripts:** `herdr-workspace-*` and `herdr-agent-waiting` call
+      the TUI's `herdr workspace/tab/pane/agent` API; port to `herdr-app do`
+      and `hc`.
+- [ ] **Vim-aware ctrl-h/j/k/l:** a mod that passes the key through to nvim
+      and otherwise runs `pane.go`, plus the nvim side
+      (`nvim/lua/plugins/herdr.lua`).
+- [ ] **Previous space** (TUI `prefix+ctrl-b`): no app command; needs a mod.
+- [ ] **Sidebar git rows, tab-bar zoom/hostname, window title,
+      herdr-fingers:** cloned layout or mods.
