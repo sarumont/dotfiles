@@ -1,0 +1,11 @@
+#!/bin/sh
+# Merge the keys these dotfiles own into the Herdr app's settings.json, leaving
+# everything the app writes itself (zoom, sounds, layout choices, ...) alone.
+# Ported from the herdr TUI's config.toml: its one-dark theme (atom-one-dark in
+# the app) and no pane scrollbars.
+# keys.json stays unmanaged: the app only merges new default shortcuts into an
+# untouched file, and the defaults already cover the old prefix bindings.
+set -eu
+current=$(cat)
+[ -n "$current" ] || current='{}'
+printf '%s' "$current" | jq --indent 2 '. * {"theme": "atom-one-dark", "pane_scrollbars": false}'
