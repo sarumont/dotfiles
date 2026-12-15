@@ -132,7 +132,7 @@ if have go; then
 
   if [ -x "$PI_BIN_DIR/inbox" ]; then
     step "inbox"
-    GOPRIVATE=github.com/sarumont GOBIN="$PI_BIN_DIR" go install github.com/sarumont/inbox@latest ||
+    GOPRIVATE=github.com/sarumont GOBIN="$PI_BIN_DIR" go install github.com/sarumont/moov-ai-tooling/cmd/inbox@latest ||
       warn "inbox update failed (GitHub auth?); continuing"
   fi
 
