@@ -130,6 +130,12 @@ if have go; then
     zoekt-local-sync -index "$ZOEKT_INDEX_DIR" -f "$REPO_ROOT"
   fi
 
+  if [ -x "$PI_BIN_DIR/inbox" ]; then
+    step "inbox"
+    GOPRIVATE=github.com/sarumont GOBIN="$PI_BIN_DIR" go install github.com/sarumont/inbox@latest ||
+      warn "inbox update failed (GitHub auth?); continuing"
+  fi
+
   step "Go module cache (prune non-latest versions)"
   # Only extracted module dirs; the zips in cache/download stay, so Go
   # re-extracts an older version offline if a project still needs it.
