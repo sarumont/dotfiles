@@ -1,0 +1,11 @@
+{{- if or .desktop .dev -}}
+#!/bin/sh
+# Install the inbox CLI (sarumont/inbox, private) into pi's bin dir (on PATH
+# via .zshenv). Updates: sysup. Needs GitHub auth for the private module.
+set -eu
+. "$HOME/.local/sh/dirs.env"
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+command -v go >/dev/null 2>&1 || { echo "go not found; skipping inbox" >&2; exit 0; }
+GOPRIVATE=github.com/sarumont GOBIN="$PI_BIN_DIR" go install github.com/sarumont/inbox@latest ||
+  echo "inbox install failed (GitHub auth?); skipping" >&2
+{{ end -}}
