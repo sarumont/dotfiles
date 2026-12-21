@@ -25,6 +25,7 @@ packages:
   linux_desktop:
     - kubectl
     - terragrunt
+    - opentofu         # terragrunt runs tofu, not terraform
     - helm
     - ghostty
     - otf-monaspace-nerd
@@ -83,6 +84,7 @@ packages:
     - httpie
     - kubernetes-cli
     - terragrunt
+    - opentofu         # terragrunt runs tofu, not terraform
     - helm
     - jq
     - jwt-cli
